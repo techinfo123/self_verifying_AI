@@ -1,0 +1,217 @@
+[
+  {
+    "timestamp": "2026-01-08T22:55:24.256408",
+    "task": "write a code to find the hcf ",
+    "language": "C++",
+    "failures": [
+      {
+        "description": "possible division by zero when input numbers are zero or more than that. in c++, it's undefined behavior to divide by zero, the program can crash or produce incorrect results in such cases.",
+        "likelihood": "medium",
+        "severity": "high",
+        "detectability": "easy"
+      },
+      {
+        "description": "stack overflow could occur if the numbers are large enough and recursion depth is exceeded, as each function call adds a layer to stack until it results in a segmentation fault.",
+        "likelihood": "medium",
+        "severity": "high",
+        "detectability": "easy"
+      },
+      {
+        "description": "if the input values are not integers, this code will likely crash or produce incorrect results due to undefined behavior as it tries to calculate gcd of two numbers which might be floating point.",
+        "likelihood": "low",
+        "severity": "high",
+        "detectability": "easy"
+      },
+      {
+        "description": "the function does not handle negative numbers correctly, where the algorithm should return zero in such cases as per mathematical definition of gcd.",
+        "likelihood": "medium",
+        "severity": "medium",
+        "detectability": "hard"
+      }
+    ],
+    "risk": 0.47000000000000003,
+    "decision": "RETRY"
+  },
+  {
+    "timestamp": "2026-01-08T23:11:46.797042",
+    "task": "write code for finding hcf",
+    "language": "C++",
+    "failures": [
+      {
+        "description": "code does not handle negative numbers. the `findhcf` function uses the euclidean algorithm to calculate the greatest common divisor of two positive integers. if a negative number is passed in, the program will enter an infinite loop due to the while condition never being met because b becomes zero before it gets changed.",
+        "likelihood": "high",
+        "severity": "medium",
+        "detectability": "easy"
+      },
+      {
+        "description": "function returns incorrect value when `a` and `b` are equal. the function currently only returns the value of `a`, i.e., it will always return the input as the highest common factor (hcf), even if the inputs are in fact not distinct. this may cause confusion or unexpected behavior.",
+        "likelihood": "medium",
+        "severity": "low",
+        "detectability": "hard"
+      },
+      {
+        "description": "there is no error checking for invalid input types such as strings, characters etc. the function `findhcf` takes in two integer parameters and will cause an issue if a string or character type value was passed. this can be detected by simply inspecting the inputs in debug mode at runtime.",
+        "likelihood": "low",
+        "severity": "high",
+        "detectability": "easy"
+      },
+      {
+        "description": "there is no error checking for overflows. if both `a` and `b` are large, then a multiplication or modulo operation could result in integer overflow which would crash the program. this can be caught at runtime with debugging tools like valgrind.",
+        "likelihood": "medium",
+        "severity": "low",
+        "detectability": "hard"
+      },
+      {
+        "description": "there is no unit test for the `findhcf` function. without a unit test, it's not possible to ensure that this code operates as expected under all circumstances. this might be detected during manual testing or at runtime with tools like pytest in python.",
+        "likelihood": "high",
+        "severity": "medium",
+        "detectability": "easy"
+      }
+    ],
+    "risk": 0.43000000000000005,
+    "decision": "RETRY"
+  },
+  {
+    "timestamp": "2026-01-08T23:21:07.597736",
+    "task": "write a code for finding hcf",
+    "language": "C++",
+    "failures": [
+      {
+        "description": "the program fails if the user enters two zeros. in this case, because 'n2' is zero and we are returning n1 in the base condition of recursion, it will lead to an infinite loop causing a crash or unexpected behavior.",
+        "likelihood": "high",
+        "severity": "medium",
+        "detectability": "easy"
+      },
+      {
+        "description": "if the user enters non-integer values for num1 and num2, the program would fail because the '>>' operator cannot extract data from a stream into an int variable. the extraction operation will set the fail flag on cin if it encounters invalid input. this can lead to undefined behavior when trying to read more input.",
+        "likelihood": "medium",
+        "severity": "high",
+        "detectability": "easy"
+      }
+    ],
+    "risk": 0.24,
+    "decision": "PROCEED"
+  },
+  {
+    "timestamp": "2026-01-08T23:26:59.184896",
+    "task": "write a code for finding hcf ",
+    "language": "C++",
+    "failures": [
+      {
+        "description": "the code does not handle the case where num1 or num2 are zero. if this happens, the function `findhcf` will divide by zero and cause a crash.",
+        "likelihood": "high",
+        "severity": "medium",
+        "detectability": "easy"
+      },
+      {
+        "description": "the code does not check if cin is successful before reading from it. if the user enters something other than two integers, this will fail and cause undefined behavior.",
+        "likelihood": "high",
+        "severity": "mediary",
+        "detectability": "easy"
+      },
+      {
+        "description": "there are no checks to ensure that `num1` and `num2` have been correctly initialized before passing them into the findhcf function. if they are not initialized, this will cause undefined behavior.",
+        "likelihood": "medium",
+        "severity": "low",
+        "detectability": "easy"
+      }
+    ],
+    "risk": 0.264,
+    "decision": "PROCEED"
+  },
+  {
+    "timestamp": "2026-01-28T20:14:25.162354",
+    "task": "write a function to add two numbers ",
+    "language": "Python",
+    "failures": [
+      {
+        "description": "missing input validation that requires numeric types.",
+        "likelihood": "high - the presence of such an issue could affect the functionality of other parts of the program where this function might be used, and it may not have been foreseeably in some cases.",
+        "severity": "medium - it will cause an error to be thrown when incorrect types are passed into the function that should never occur according to defined contract (function documentation).",
+        "detectability": "easy - the issue can be detected by simply running the code and seeing if it throws exceptions as expected."
+      }
+    ],
+    "risk": 0.2,
+    "decision": "PROCEED"
+  },
+  {
+    "timestamp": "2026-03-22T14:39:17.161549",
+    "task": "write a code to add two numbers",
+    "language": "Python",
+    "failures": [],
+    "risk": 0.0,
+    "decision": "PROCEED"
+  },
+  {
+    "timestamp": "2026-03-22T14:47:13.969092",
+    "task": "write a code to print the factorial of a given no \n",
+    "language": "Python",
+    "failures": [
+      {
+        "description": "recursion error, when the function gets into an infinite loop due to a large input. the maximum recursion depth in python is relatively low (usually set at ~3000). if this limit is exceeded, a `recursionerror` will be raised. this could potentially crash your program if it's not handled properly.",
+        "likelihood": "high",
+        "severity": "medium",
+        "detectability": "easy"
+      },
+      {
+        "description": "the function does not handle negative numbers gracefully, as the mathematical definition of factorial is undefined for negative numbers. if a user passes a negative number to this function and it crashes because of this unhandled case.",
+        "likelihood": "medium",
+        "severity": "low",
+        "detectability": "easy"
+      },
+      {
+        "description": "the data type of the argument `n` is not checked before passing it to the recursive function call `factorial(n - 1)`. if a non-integer value is passed to this function, a typeerror will be raised by python interpreter because it's not expecting integer values only.",
+        "likelihood": "medium",
+        "severity": "low",
+        "detectability": "hard"
+      },
+      {
+        "description": "the factorial function does not have any form of caching or memoization, which could improve the performance for some inputs as repeated calculations would occur. this might lead to inefficiency if used within a larger software system where this method is repeatedly called with same parameters.",
+        "likelihood": "low",
+        "severity": "medium",
+        "detectability": "hard"
+      }
+    ],
+    "risk": 0.274,
+    "decision": "PROCEED"
+  },
+  {
+    "timestamp": "2026-03-22T15:29:18.022502",
+    "task": "write a code to find the shortest distance between two points\n",
+    "language": "Python",
+    "failures": [
+      {
+        "likelihood": "high",
+        "severity": "high",
+        "detectability": "hard"
+      },
+      {
+        "likelihood": "high",
+        "severity": "high",
+        "detectability": "hard"
+      },
+      {
+        "likelihood": "high",
+        "severity": "high",
+        "detectability": "hard"
+      },
+      {
+        "likelihood": "high",
+        "severity": "high",
+        "detectability": "hard"
+      },
+      {
+        "likelihood": "high",
+        "severity": "high",
+        "detectability": "hard"
+      },
+      {
+        "likelihood": "high",
+        "severity": "high",
+        "detectability": "hard"
+      }
+    ],
+    "risk": 1.0,
+    "decision": "ABSTAIN"
+  }
+]
